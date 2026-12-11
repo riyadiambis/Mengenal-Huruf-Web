@@ -1,0 +1,11 @@
+{
+  "name": "ayo-belajar-huruf",
+  "private": true,
+  "description": "Ayo Belajar Huruf (web statis). package.json ini hanya untuk menjalankan unit test, tanpa dependency.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
