@@ -2,8 +2,8 @@
    CSS VARIABLES & RESET
    ========================================================================== */
 :root {
-  --navy: #1c3150;
-  --navy-dark: #142338;
+  --navy: #0b1f5c;
+  --navy-dark: #071c63;
   --yellow: #facc15;
   --yellow-hover: #eab308;
   --yellow-light: #fef08a;
@@ -28,8 +28,7 @@
   --slate-500: #64748b;
   --slate-600: #475569;
   --slate-700: #334155;
-  --bg-paper: #f7fbfe;
-  --bg-grid: rgba(56, 189, 248, 0.15);
+  --bg-paper: #f4f7fe;
 }
 
 *, *::before, *::after {
@@ -41,10 +40,6 @@
 body {
   font-family: 'Fredoka', cursive, system-ui, sans-serif;
   background-color: var(--bg-paper);
-  background-image:
-    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--navy);
   min-height: 100vh;
   display: flex;
@@ -162,7 +157,7 @@ nav.main-nav {
   right: 0;
   bottom: 4px;
   width: 36px;
-  background: linear-gradient(to right, rgba(247, 251, 254, 0), var(--bg-paper));
+  background: linear-gradient(to right, rgba(244, 247, 254, 0), var(--bg-paper));
   pointer-events: none;
   opacity: 1;
   transition: opacity 0.2s ease;
@@ -1705,3 +1700,11 @@ footer.app-footer small {
     padding: 0.75rem 0 0.5rem;
   }
 }
+
+/* Dialog konfirmasi: pengganti window.confirm yang diblokir saat game dibuka di dalam web lain */
+.dialog-tanya { margin: auto; width: min(340px, calc(100vw - 32px)); padding: 22px; border: 3px solid var(--navy); border-radius: 20px; background: var(--white); color: var(--navy); text-align: center; }
+.dialog-tanya::backdrop { background: rgba(7, 28, 99, 0.55); }
+.dialog-tanya p { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.dialog-tanya div { display: flex; gap: 10px; margin-top: 18px; }
+.dialog-tanya button { flex: 1; min-height: 50px; border: 3px solid var(--navy); border-radius: 14px; background: var(--white); color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
+.dialog-tanya button.ya { background: var(--yellow); }

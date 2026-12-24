@@ -146,6 +146,7 @@ function loadScripts(files, opts = {}) {
     Math: opts.Math || Math,
     Date,
     Promise,
+    Option: function (text, value) { this.text = text; this.value = value; },
     SpeechSynthesisUtterance: function (text) { this.text = text; },
     speechSynthesis: {
       paused: false,

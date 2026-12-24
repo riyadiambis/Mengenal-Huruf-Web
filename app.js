@@ -44,11 +44,16 @@ function speak(text) {
   }
 }
 
+let audioCtx = null;
+
 function playBeep(type) {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
-    const ctx = new AudioContext();
+    // Satu AudioContext dipakai terus. Browser membatasi jumlahnya, kalau habis suara mati.
+    if (!audioCtx) audioCtx = new AudioContext();
+    const ctx = audioCtx;
+    if (ctx.state === 'suspended') ctx.resume();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
@@ -81,6 +86,24 @@ function triggerHaptic() {
 /* ==========================================================================
    UTILITIES: SHUFFLE & HELPERS
    ========================================================================== */
+// Pewaktu soal cuma satu: jadwal baru atau soal baru selalu membatalkan yang lama,
+// supaya soal tidak terlompat atau tertimpa saat anak menekan cepat.
+let timerSoal = null;
+function batalkanJadwal() {
+  clearTimeout(timerSoal);
+  timerSoal = null;
+}
+function jadwalkan(fn, ms) {
+  batalkanJadwal();
+  timerSoal = setTimeout(fn, ms);
+}
+
+// Huruf A bernilai 0, jadi tidak boleh memakai `|| 25`
+function bacaIndeksHuruf(id, cadangan) {
+  const n = parseInt(document.getElementById(id).value, 10);
+  return Number.isNaN(n) ? cadangan : n;
+}
+
 // Fisher-Yates shuffle
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -180,8 +203,8 @@ function initKenalanSelectors() {
 }
 
 function onKenalanRangeChange() {
-  const rawStart = parseInt(document.getElementById('kenalan-select-start').value, 10) || 0;
-  const rawEnd = parseInt(document.getElementById('kenalan-select-end').value, 10) || 25;
+  const rawStart = bacaIndeksHuruf('kenalan-select-start', 0);
+  const rawEnd = bacaIndeksHuruf('kenalan-select-end', 25);
 
   kenalanStartIdx = Math.min(rawStart, rawEnd);
   kenalanEndIdx = Math.max(rawStart, rawEnd);
@@ -286,8 +309,8 @@ function initTebakSelectors() {
 }
 
 function onTebakRangeChange() {
-  const rawStart = parseInt(document.getElementById('tebak-select-start').value, 10) || 0;
-  const rawEnd = parseInt(document.getElementById('tebak-select-end').value, 10) || 25;
+  const rawStart = bacaIndeksHuruf('tebak-select-start', 0);
+  const rawEnd = bacaIndeksHuruf('tebak-select-end', 25);
 
   tebakStartIdx = Math.min(rawStart, rawEnd);
   tebakEndIdx = Math.max(rawStart, rawEnd);
@@ -301,10 +324,39 @@ function onTebakRangeChange() {
   generateQuizQuestion();
 }
 
-function resetTebakSession() {
-  const confirmed = window.confirm('Mulai ulang sesi latihan dari awal? Skor bintang akan kembali ke 0.');
-  if (!confirmed) return;
+// window.confirm diblokir di dalam iframe Ofilabs, jadi pakai <dialog>. Browser lama tetap memakai confirm.
+function tanyaDulu(teks, lanjut) {
+  const d = document.createElement('dialog');
+  if (typeof d.showModal !== 'function') {
+    if (window.confirm(teks)) lanjut();
+    return;
+  }
+  d.className = 'dialog-tanya';
+  const p = document.createElement('p');
+  p.textContent = teks;
+  const baris = document.createElement('div');
+  for (const [label, ya] of [['Batal', false], ['Mulai ulang', true]]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    if (ya) b.className = 'ya';
+    b.addEventListener('click', () => {
+      d.close();
+      if (ya) lanjut();
+    });
+    baris.appendChild(b);
+  }
+  d.append(p, baris);
+  d.addEventListener('close', () => d.remove());
+  document.body.appendChild(d);
+  d.showModal();
+}
 
+function resetTebakSession() {
+  tanyaDulu('Mulai ulang dari awal? Skor bintang kembali ke 0.', ulangTebak);
+}
+
+function ulangTebak() {
   tebakScore = 0;
   tebakQuestionCount = 1;
   tebakRecentAnswers = [];
@@ -317,6 +369,7 @@ function resetTebakSession() {
 
 // Penerapan ATURAN DOMAIN A secara presisi
 function generateQuizQuestion() {
+  batalkanJadwal();
   // 1. Dapatkan kandidat dalam rentang
   const rangeCandidates = [];
   for (let i = tebakStartIdx; i <= tebakEndIdx; i++) {
@@ -414,7 +467,7 @@ function handleTebakAnswer(btn, chosenChar) {
     banner.className = 'feedback-banner success';
     banner.innerHTML = `<svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg> Pintar sekali! <strong>${chosenChar}</strong> untuk <strong>${currentTebakItem.name}</strong>!`;
 
-    setTimeout(() => {
+    jadwalkan(() => {
       tebakQuestionCount++;
       generateQuizQuestion();
     }, 1500);
@@ -535,6 +588,7 @@ function switchBacaLevel(levelNum) {
 
 // Inisialisasi Sesi Baru pada Level yang Dipilih
 function startBacaSession() {
+  batalkanJadwal();
   // Sembunyikan result screen
   document.getElementById('subpane-baca-result').classList.add('hidden');
 
@@ -563,9 +617,7 @@ function startBacaSession() {
 }
 
 function resetCurrentSession() {
-  const confirmed = window.confirm('Mulai ulang sesi latihan ini dari awal?');
-  if (!confirmed) return;
-  startBacaSession();
+  tanyaDulu('Mulai ulang latihan ini dari awal?', startBacaSession);
 }
 
 function restartCurrentSession() {
@@ -840,7 +892,7 @@ function handleQuizChoice(btn, chosenChar) {
     nextBtn.classList.remove('hidden');
 
     // Otomatis lanjut jika tidak ditekan dalam 1.8 detik
-    setTimeout(() => {
+    jadwalkan(() => {
       if (isQuizAnswered) {
         advanceQuizQuestion();
       }
@@ -862,15 +914,16 @@ function handleQuizChoice(btn, chosenChar) {
     banner.className = 'feedback-banner try-again';
     banner.innerHTML = `Coba lagi ya! Bukan huruf <strong>${chosenChar}</strong> <svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`;
 
-    setTimeout(() => {
+    jadwalkan(() => {
       slot.textContent = '_';
       slot.className = 'missing-slot';
-      btn.classList.remove('wrong', 'shake-anim');
     }, 900);
+    setTimeout(() => btn.classList.remove('wrong', 'shake-anim'), 900);
   }
 }
 
 function advanceQuizQuestion() {
+  batalkanJadwal();
   sessionIndex++;
   generateQuizQuestionCard();
 }
@@ -1054,7 +1107,7 @@ function checkScrambleCompletion() {
     banner.className = 'feedback-banner success';
     banner.innerHTML = `<svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg> Betul sekali! <strong>${targetWord}</strong> ${qItem.emoji || ''}`;
 
-    setTimeout(() => {
+    jadwalkan(() => {
       sessionIndex++;
       generateScrambleQuestion();
     }, 1600);
@@ -1076,9 +1129,9 @@ function checkScrambleCompletion() {
     banner.innerHTML = `Yuk coba lagi susun hurufnya! <svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`;
 
     // Setelah sekitar 1 detik, kosongkan semua slot dan kembalikan huruf ke posisi pilihan
-    setTimeout(() => {
+    jadwalkan(() => {
+      isScrambleLocked = false; // dibuka dulu, karena resetScrambleSlots menolak saat terkunci
       resetScrambleSlots();
-      isScrambleLocked = false;
       banner.className = 'feedback-banner';
       banner.textContent = '';
     }, 1100);
@@ -1167,6 +1220,7 @@ function showSessionResult() {
    TAB SWITCHING
    ========================================================================== */
 function switchTab(tabName) {
+  batalkanJadwal();
   document.querySelectorAll('.tab-pane').forEach(p => {
     p.classList.add('hidden');
     p.style.display = 'none';
