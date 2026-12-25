@@ -189,9 +189,9 @@ nav.main-nav {
    ========================================================================== */
 .btn-3d {
   gap: 0.4rem;
-  border: 2.5px solid var(--navy);
+  border: 2px solid #DCE5FA;
   border-radius: 1rem;
-  box-shadow: 0 4px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.15s ease;
   cursor: pointer;
   display: inline-flex;
@@ -211,7 +211,7 @@ nav.main-nav {
 
 .btn-3d:active {
   transform: translateY(3px) !important;
-  box-shadow: 0 1px 0 var(--navy) !important;
+  box-shadow: 0 6px 16px rgba(11,31,92,.12) !important;
 }
 
 .btn-3d.active {
@@ -255,8 +255,8 @@ nav.main-nav {
   font-size: 1.1rem;
   font-weight: 900;
   border-radius: 1.25rem;
-  border: 3px solid var(--navy);
-  box-shadow: 0 5px 0 var(--navy);
+  border:2px solid #DCE5FA;
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   gap: 0.5rem;
   display: inline-flex;
   align-items: center;
@@ -270,7 +270,7 @@ nav.main-nav {
 }
 .btn-action:active {
   transform: translateY(3px) !important;
-  box-shadow: 0 1px 0 var(--navy) !important;
+  box-shadow: 0 6px 16px rgba(11,31,92,.12) !important;
 }
 .btn-action.primary {
   background-color: var(--yellow);
@@ -302,7 +302,7 @@ nav.main-nav {
   font-size: 0.95rem;
   font-weight: 800;
   border-width: 2.5px;
-  box-shadow: 0 4px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   gap: 0.4rem;
   display: inline-flex;
   align-items: center;
@@ -314,9 +314,9 @@ nav.main-nav {
 
 .chunky-card {
   background-color: var(--white);
-  border: 3px solid var(--navy);
+  border:2px solid #DCE5FA;
   border-radius: 1.5rem;
-  box-shadow: 0 6px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   padding: 1rem;
   width: 100%;
   position: relative;
@@ -364,7 +364,7 @@ nav.main-nav {
   display: flex;
   align-items: center;
   background-color: #f1f5f9;
-  border: 2px solid var(--navy);
+  border:2px solid #DCE5FA;
   border-radius: 0.75rem;
   padding: 0.35rem 0.5rem;
   font-size: 0.8rem;
@@ -416,14 +416,14 @@ nav.main-nav {
   border-radius: 0.65rem;
   font-size: 0.9rem;
   font-weight: 900;
-  border: 2px solid var(--navy);
+  border:2px solid #DCE5FA;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   background-color: var(--white);
   color: var(--navy);
-  box-shadow: 0 2px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   transition: all 0.1s ease;
 }
 
@@ -434,7 +434,7 @@ nav.main-nav {
 
 .letter-pill.active {
   background-color: var(--yellow);
-  box-shadow: 0 3px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   transform: scale(1.05);
 }
 
@@ -524,12 +524,12 @@ nav.main-nav {
   align-items: center;
   gap: 0.35rem;
   background-color: #fffbeb;
-  border: 2px solid var(--navy);
+  border:2px solid #DCE5FA;
   border-radius: 9999px;
   padding: 0.25rem 0.75rem;
   font-size: 0.85rem;
   font-weight: 900;
-  box-shadow: 0 2px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
 }
 
 .btn-reset-session {
@@ -538,13 +538,13 @@ nav.main-nav {
   gap: 0.3rem;
   background-color: var(--white);
   color: var(--slate-600);
-  border: 2px solid var(--navy);
+  border:2px solid #DCE5FA;
   border-radius: 9999px;
   padding: 0.25rem 0.65rem;
   font-size: 0.78rem;
   font-weight: 800;
   font-family: 'Fredoka', cursive, sans-serif;
-  box-shadow: 0 2px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
 }
@@ -588,7 +588,7 @@ nav.main-nav {
   font-weight: 900;
   border-radius: 1.25rem;
   border-width: 3px;
-  box-shadow: 0 5px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
 }
 
 .btn-choice:hover {
@@ -769,10 +769,10 @@ nav.main-nav {
   font-weight: 900;
   padding: 0.22rem 0.65rem;
   border-radius: 9999px;
-  border: 2px solid var(--navy);
+  border:2px solid #DCE5FA;
   background-color: var(--white);
   color: var(--navy);
-  box-shadow: 0 2px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   cursor: pointer;
   transition: all 0.1s ease;
 }
@@ -795,7 +795,7 @@ nav.main-nav {
   font-size: 0.82rem;
   font-weight: 900;
   border-radius: 0.5rem;
-  box-shadow: 0 1.5px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
 }
 
 /* ==========================================================================
@@ -849,7 +849,7 @@ nav.main-nav {
 .scramble-slot.filled {
   border-style: solid;
   background-color: var(--yellow-light);
-  box-shadow: 0 3px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
 }
 
 .scramble-slot.filled-correct {
@@ -880,10 +880,10 @@ nav.main-nav {
   font-size: 1.8rem;
   font-weight: 900;
   border-radius: 0.85rem;
-  border: 2.5px solid var(--navy);
+  border: 2px solid #DCE5FA;
   background-color: var(--white);
   color: var(--navy);
-  box-shadow: 0 4px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -894,13 +894,13 @@ nav.main-nav {
 
 .btn-letter-scramble:active:not(:disabled) {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
 }
 
 .btn-letter-scramble:disabled {
   opacity: 0.2;
   cursor: not-allowed;
-  box-shadow: 0 1px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   transform: translateY(2px);
 }
 
@@ -919,12 +919,12 @@ nav.main-nav {
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 800;
-  border: 2px solid var(--navy);
+  border:2px solid #DCE5FA;
   border-radius: 9999px;
   padding: 0.35rem 0.85rem;
   background-color: var(--sky-light);
   color: var(--navy);
-  box-shadow: 0 2px 0 var(--navy);
+  box-shadow: 0 6px 16px rgba(11,31,92,.12);
   cursor: pointer;
   transition: all 0.1s ease;
 }
@@ -1067,7 +1067,7 @@ footer.app-footer small {
     font-size: 1.05rem;
     border-radius: 1.25rem;
     border-width: 3px;
-    box-shadow: 0 5px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   .tab-btn svg {
@@ -1079,7 +1079,7 @@ footer.app-footer small {
   .chunky-card {
     border-width: 3.5px;
     border-radius: 2rem;
-    box-shadow: 0 8px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
     padding: 1.5rem 1.75rem;
   }
 
@@ -1127,7 +1127,7 @@ footer.app-footer small {
     font-size: 1.1rem;
     border-radius: 0.8rem;
     border-width: 2.5px;
-    box-shadow: 0 3px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
     flex-shrink: 0;
   }
 
@@ -1154,7 +1154,7 @@ footer.app-footer small {
     padding: 0.65rem 1.15rem;
     font-size: 0.95rem;
     border-width: 3px;
-    box-shadow: 0 4px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
     gap: 0.55rem;
     flex-shrink: 0;
   }
@@ -1195,7 +1195,7 @@ footer.app-footer small {
     font-size: 1.4rem;
     border-radius: 1.15rem;
     border-width: 3px;
-    box-shadow: 0 5px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   .card-indicator {
@@ -1230,7 +1230,7 @@ footer.app-footer small {
     padding: 1rem 1.75rem;
     border-radius: 1.35rem;
     border-width: 3.5px;
-    box-shadow: 0 6px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
     gap: 0.65rem;
   }
 
@@ -1253,7 +1253,7 @@ footer.app-footer small {
     font-size: 1.05rem;
     padding: 0.35rem 1rem;
     border-width: 2.5px;
-    box-shadow: 0 3px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   .btn-reset-session {
@@ -1276,7 +1276,7 @@ footer.app-footer small {
     font-weight: 900;
     border-radius: 1.5rem;
     border-width: 3.5px;
-    box-shadow: 0 7px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   .feedback-banner {
@@ -1295,7 +1295,7 @@ footer.app-footer small {
     padding: 1rem 1.75rem;
     border-radius: 1.35rem;
     border-width: 3.5px;
-    box-shadow: 0 6px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   /* Baca Kata Level 1: Flashcard Suku Kata */
@@ -1366,7 +1366,7 @@ footer.app-footer small {
     font-size: 2.2rem;
     border-radius: 1rem;
     border-width: 3px;
-    box-shadow: 0 5px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
     flex-shrink: 0;
   }
 
@@ -1472,7 +1472,7 @@ footer.app-footer small {
   .chunky-card {
     border-width: 4px;
     border-radius: 2.25rem;
-    box-shadow: 0 10px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
     padding: 1.75rem 2.25rem;
   }
 
@@ -1516,7 +1516,7 @@ footer.app-footer small {
     font-size: 1.35rem;
     padding: 1.1rem 2.25rem;
     border-width: 4px;
-    box-shadow: 0 7px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   .quiz-question-prompt {
@@ -1529,7 +1529,7 @@ footer.app-footer small {
     font-size: 3.4rem;
     border-radius: 1.75rem;
     border-width: 4px;
-    box-shadow: 0 8px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   .btn-action {
@@ -1537,7 +1537,7 @@ footer.app-footer small {
     min-height: 68px;
     font-size: 1.35rem;
     border-width: 4px;
-    box-shadow: 0 7px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   .syllable-display-box {
@@ -1585,7 +1585,7 @@ footer.app-footer small {
     font-size: 2.6rem;
     border-radius: 1.15rem;
     border-width: 3.5px;
-    box-shadow: 0 6px 0 var(--navy);
+    box-shadow: 0 6px 16px rgba(11,31,92,.12);
   }
 
   #subpane-baca-result {
@@ -1702,9 +1702,9 @@ footer.app-footer small {
 }
 
 /* Dialog konfirmasi: pengganti window.confirm yang diblokir saat game dibuka di dalam web lain */
-.dialog-tanya { margin: auto; width: min(340px, calc(100vw - 32px)); padding: 22px; border: 3px solid var(--navy); border-radius: 20px; background: var(--white); color: var(--navy); text-align: center; }
+.dialog-tanya { margin: auto; width: min(340px, calc(100vw - 32px)); padding: 22px; border:2px solid #DCE5FA; border-radius: 20px; background: var(--white); color: var(--navy); text-align: center; }
 .dialog-tanya::backdrop { background: rgba(7, 28, 99, 0.55); }
 .dialog-tanya p { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
 .dialog-tanya div { display: flex; gap: 10px; margin-top: 18px; }
-.dialog-tanya button { flex: 1; min-height: 50px; border: 3px solid var(--navy); border-radius: 14px; background: var(--white); color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
+.dialog-tanya button { flex: 1; min-height: 50px; border:2px solid #DCE5FA; border-radius: 14px; background: var(--white); color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
 .dialog-tanya button.ya { background: var(--yellow); }

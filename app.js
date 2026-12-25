@@ -588,6 +588,7 @@ function switchBacaLevel(levelNum) {
 
 // Inisialisasi Sesi Baru pada Level yang Dipilih
 function startBacaSession() {
+  if (window.OFI) OFI.mulai();
   batalkanJadwal();
   // Sembunyikan result screen
   document.getElementById('subpane-baca-result').classList.add('hidden');
@@ -1180,6 +1181,7 @@ function showSessionResult() {
     statsLvl1.style.display = 'none';
 
     const totalQ = sessionQuestions.length;
+    if (window.OFI) OFI.selesai(sessionScore, totalQ);
     document.getElementById('result-score-ratio').textContent = `${sessionScore} / ${totalQ}`;
     document.getElementById('result-stars').innerHTML = `<svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" style="color: #f59e0b;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ${sessionScore}`;
 
