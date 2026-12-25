@@ -247,6 +247,7 @@ function renderKenalanPills() {
 function updateKenalanCard() {
   const item = ALPHABET_DATA[currentKenalanIdx];
   const bigLetter = document.getElementById('kenalan-big-letter');
+  if (bigLetter && bigLetter.dataset) bigLetter.dataset.warna = String(currentKenalanIdx % 4);
   const emoji = document.getElementById('kenalan-mascot-emoji');
   const name = document.getElementById('kenalan-mascot-name');
   const phonetic = document.getElementById('kenalan-mascot-phonetic');
